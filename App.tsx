@@ -1,131 +1,126 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
 import React from 'react';
-import type {PropsWithChildren} from 'react';
-import {
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+import { View, Text, StyleSheet, StatusBar } from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
-
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+export default function App() {
   return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
-  );
-}
+    <>
+      <StatusBar backgroundColor="#2d0a3d" barStyle="light-content" />
 
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+      <View style={styles.container}>
+        {/* Gradient-like background effect */}
+        <View style={styles.gradientOverlay}></View>
 
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
+        {/* Main content */}
+        <View style={styles.content}>
+          <Text style={styles.togetherText}>Together</Text>
 
-  /*
-   * To keep the template simple and small we're adding padding to prevent view
-   * from rendering under the System UI.
-   * For bigger apps the reccomendation is to use `react-native-safe-area-context`:
-   * https://github.com/AppAndFlow/react-native-safe-area-context
-   *
-   * You can read more about it here:
-   * https://github.com/react-native-community/discussions-and-proposals/discussions/827
-   */
-  const safePadding = '5%';
+          <View style={styles.heartContainer}>
+            <Text style={styles.heart}>💕</Text>
+          </View>
 
-  return (
-    <View style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
-        style={backgroundStyle}>
-        <View style={{paddingRight: safePadding}}>
-          <Header/>
+          <View style={styles.namesMainContainer}>
+            <Text style={styles.firstName}>HIRAV</Text>
+            <View style={styles.heartDivider}>
+              <Text style={styles.smallHeart}>💖</Text>
+            </View>
+            <Text style={styles.secondName}>SUJAL</Text>
+          </View>
+
+          <Text style={styles.foreverText}>Forever & Always</Text>
+
+          <View style={styles.romanticLine}></View>
+
+          <Text style={styles.loveQuote}>
+            "The best thing to hold onto in life is each other"
+          </Text>
         </View>
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-            paddingHorizontal: safePadding,
-            paddingBottom: safePadding,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
-    </View>
+      </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
+  container: {
+    flex: 1,
+    backgroundColor: '#2d0a3d',
   },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
+  gradientOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#1a1a2e',
+    opacity: 0.7,
   },
-  sectionDescription: {
-    marginTop: 8,
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 30,
+  },
+  togetherText: {
     fontSize: 18,
-    fontWeight: '400',
+    color: '#ff6b9d',
+    letterSpacing: 4,
+    fontWeight: '300',
+    marginBottom: 10,
   },
-  highlight: {
-    fontWeight: '700',
+  heartContainer: {
+    marginVertical: 15,
+  },
+  heart: {
+    fontSize: 50,
+  },
+  namesMainContainer: {
+    alignItems: 'center',
+    marginVertical: 25,
+  },
+  firstName: {
+    fontSize: 46,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    letterSpacing: 3,
+    textShadowColor: '#ff6b9d',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 5,
+  },
+  heartDivider: {
+    marginVertical: 8,
+  },
+  smallHeart: {
+    fontSize: 24,
+  },
+  secondName: {
+    fontSize: 46,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    letterSpacing: 3,
+    textShadowColor: '#ff6b9d',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 5,
+  },
+  foreverText: {
+    fontSize: 16,
+    color: '#ff6b9d',
+    letterSpacing: 3,
+    fontWeight: '400',
+    marginTop: 10,
+  },
+  romanticLine: {
+    width: 120,
+    height: 1,
+    backgroundColor: '#ff6b9d',
+    marginVertical: 30,
+    opacity: 0.5,
+  },
+  loveQuote: {
+    fontSize: 15,
+    color: '#d8bfd8',
+    textAlign: 'center',
+    fontStyle: 'italic',
+    lineHeight: 24,
+    marginHorizontal: 20,
+    fontWeight: '300',
   },
 });
-
-export default App;

@@ -7,7 +7,13 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "android-release": "react-native run-android --variant=release",
+    "ios-release": "xcodebuild -scheme MyApp -configuration Release archive",
+    "build-release": "cd android && ./gradlew clean && ./gradlew assembleRelease && cd .. && cp android/app/build/outputs/apk/release/app-release.apk build/myapp-release.apk",
+    "build-bundle": "cd android && ./gradlew clean && ./gradlew bundleRelease && cd .. && cp android/app/build/outputs/bundle/release/app-release.aab build/myapp-release.aab",
+    "build-prod": "cp config/constants.production.ts app/config/constants.ts && yarn run build-release",
+    "build-mprod": "cp config/constants.production.ts config/constants.ts && yarn run build-bundle"
   },
   "dependencies": {
     "react": "19.0.0",
